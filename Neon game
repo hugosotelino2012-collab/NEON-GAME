@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEON ARCADE — Unblocked Games</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --neon-cyan: #00f5ff;
+      --neon-pink: #ff006e;
+      --neon-green: #39ff14;
+      --neon-purple: #bf00ff;
+      --neon-yellow: #ffff00;
+      --dark-bg: #050508;
+      --dark-card: #0a0a12;
+      --dark-border: #1a1a2e;
+      --text-main: #e0e0ff;
+      --text-dim: #6060a0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark-bg);
+      color: var(--text-main);
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 0;
+      animation: gridShift 20s linear infinite;
+    }
+
+    @keyframes gridShift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(40px); }
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 20%, rgba(0,245,255,0.04) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(255,0,110,0.04) 0%, transparent 50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* HEADER */
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 60px 20px 40px;
+      overflow: hidden;
+    }
+
+    .logo-wrap {
+      display: inline-block;
+      position: relative;
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--neon-cyan) 0%, #ffffff 50%, var(--neon-pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(0,245,255,0.5));
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(0,245,255,0.4)); }
+      50% { filter: drop-shadow(0 0 50px rgba(0,245,255,0.8)) drop-shadow(0 0 80px rgba(255,0,110,0.3)); }
+    }
+
+    .logo-sub {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(0.6rem, 2vw, 0.85rem);
+      letter-spacing: 0.5em;
+      color: var(--neon-pink);
+      text-shadow: 0 0 15px var(--neon-pink);
+      margin-top: 8px;
+      animation: blink 2s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* SEARCH */
+    .search-bar {
+      position: relative;
+      z-index: 10;
+      max-width: 600px;
+      margin: 0 auto 20px;
+      padding: 0 20px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      background: rgba(0,245,255,0.05);
+      border: 1px solid rgba(0,245,255,0.3);
+      border-radius: 4px;
+      padding: 14px 50px 14px 20px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.3s;
+      letter-spacing: 0.05em;
+    }
+
+    .search-bar input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0,245,255,0.2), inset 0 0 10px rgba(0,245,255,0.05);
+    }
+
+    .search-bar input::placeholder { color: var(--text-dim); }
+
+    .search-icon {
+      position: absolute;
+      right: 36px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--neon-cyan);
+      font-size: 1.2rem;
+    }
+
+    /* CATEGORIES */
+    .categories {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 0 20px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .cat-btn {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      padding: 8px 20px;
+      border-radius: 3px;
+      border: 1px solid;
+      cursor: pointer;
+      background: transparent;
+      transition: all 0.25s;
+      text-transform: uppercase;
+    }
+
+    .cat-btn[data-cat="all"] { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+    .cat-btn[data-cat="action"] { border-color: var(--neon-pink); color: var(--neon-pink); }
+    .cat-btn[data-cat="multiplayer"] { border-color: var(--neon-green); color: var(--neon-green); }
+    .cat-btn[data-cat="classic"] { border-color: var(--neon-yellow); color: var(--neon-yellow); }
+
+    .cat-btn.active, .cat-btn:hover {
+      color: #000 !important;
+    }
+    .cat-btn[data-cat="all"].active, .cat-btn[data-cat="all"]:hover { background: var(--neon-cyan); box-shadow: 0 0 20px var(--neon-cyan); }
+    .cat-btn[data-cat="action"].active, .cat-btn[data-cat="action"]:hover { background: var(--neon-pink); box-shadow: 0 0 20px var(--neon-pink); }
+    .cat-btn[data-cat="multiplayer"].active, .cat-btn[data-cat="multiplayer"]:hover { background: var(--neon-green); box-shadow: 0 0 20px var(--neon-green); }
+    .cat-btn[data-cat="classic"].active, .cat-btn[data-cat="classic"]:hover { background: var(--neon-yellow); box-shadow: 0 0 20px var(--neon-yellow); }
+
+    /* STATS BAR */
+    .stats-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+    }
+
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.4rem; font-weight: 700; color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+    .stat-label { color: var(--text-dim); font-size: 0.55rem; margin-top: 2px; }
+
+    /* GRID */
+    .games-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* CARD */
+    .game-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+      animation: fadeIn 0.5s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: var(--card-accent);
+      box-shadow: 0 0 30px rgba(0,0,0,0.6), 0 0 0 1px var(--card-accent), 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .game-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--card-accent);
+      box-shadow: 0 0 15px var(--card-accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .game-card:hover::before { opacity: 1; }
+
+    .card-thumb {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+      background: #0d0d1a;
+    }
+
+    .card-thumb-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      opacity: 0.15;
+      transition: all 0.4s;
+    }
+
+    .game-card:hover .card-thumb-bg {
+      transform: scale(1.15) rotate(5deg);
+      opacity: 0.25;
+    }
+
+    .card-thumb-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      filter: drop-shadow(0 0 20px var(--card-accent));
+      transition: transform 0.3s;
+    }
+
+    .game-card:hover .card-thumb-icon { transform: scale(1.1); }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.1em;
+      padding: 4px 8px;
+      border-radius: 2px;
+      background: var(--card-accent);
+      color: #000;
+      font-weight: 700;
+    }
+
+    .card-hot {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.7rem;
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+    }
+
+    .card-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-stars {
+      color: var(--neon-yellow);
+      font-size: 0.75rem;
+      text-shadow: 0 0 8px var(--neon-yellow);
+    }
+
+    .card-players {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .play-btn {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      padding: 7px 16px;
+      border: 1px solid var(--card-accent);
+      border-radius: 3px;
+      color: var(--card-accent);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.25s;
+    }
+
+    .play-btn:hover {
+      background: var(--card-accent);
+      color: #000;
+      box-shadow: 0 0 15px var(--card-accent);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--dark-card);
+      border: 1px solid var(--modal-accent, var(--neon-cyan));
+      border-radius: 8px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8), 0 0 0 1px var(--modal-accent, var(--neon-cyan));
+      animation: modalIn 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @keyframes modalIn {
+      from { transform: scale(0.9) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .modal-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      color: var(--modal-accent, var(--neon-cyan));
+      text-shadow: 0 0 15px var(--modal-accent, var(--neon-cyan));
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid var(--text-dim);
+      color: var(--text-dim);
+      width: 32px; height: 32px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover { border-color: var(--neon-pink); color: var(--neon-pink); }
+
+    .modal-frame {
+      width: 100%;
+      height: 520px;
+      border: none;
+      background: #000;
+      display: block;
+    }
+
+    .modal-loading {
+      height: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .spinner {
+      width: 40px; height: 40px;
+      border: 2px solid var(--dark-border);
+      border-top-color: var(--neon-cyan);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .modal-loading p {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+    }
+
+    /* SCANLINES */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* NO RESULTS */
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 80px 20px;
+      font-family: 'Orbitron', monospace;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      font-size: 0.8rem;
+    }
+
+    .no-results .big { font-size: 3rem; margin-bottom: 16px; }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--dark-border);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--text-dim);
+    }
+
+    footer span { color: var(--neon-pink); }
+
+    @media (max-width: 600px) {
+      .stats-bar { gap: 20px; }
+      .games-grid { grid-template-columns: 1fr; }
+      .modal-frame, .modal-loading { height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scanlines"></div>
+
+  <header>
+    <div class="logo-wrap">
+      <div class="logo">NEON ARCADE</div>
+      <div class="logo-sub">◈ Unblocked Games ◈ Play Anywhere ◈</div>
+    </div>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="BUSCAR JUEGO..." autocomplete="off"/>
+    <span class="search-icon">⌕</span>
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn active" data-cat="all">◈ TODOS</button>
+    <button class="cat-btn" data-cat="action">⚡ ACCIÓN</button>
+    <button class="cat-btn" data-cat="multiplayer">👥 MULTIJUGADOR</button>
+    <button class="cat-btn" data-cat="classic">🕹 CLÁSICOS</button>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num" id="gameCount">0</div><div class="stat-label">JUEGOS</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">UNBLOCKED</div></div>
+    <div class="stat"><div class="stat-num">FREE</div><div class="stat-label">SIN REGISTRO</div></div>
+  </div>
+
+  <div class="games-grid" id="gamesGrid"></div>
+  <div class="no-results" id="noResults">
+    <div class="big">👾</div>
+    NO SE ENCONTRARON JUEGOS
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">LOADING...</span>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div id="modalContent">
+        <div class="modal-loading">
+          <div class="spinner"></div>
+          <p>INICIANDO JUEGO...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    NEON ARCADE &nbsp;◈&nbsp; TODOS LOS JUEGOS SON <span>GRATIS</span> Y <span>UNBLOCKED</span>
+  </footer>
+
+  <script>
+    const games = [
+      // ─── ACCIÓN ───
+      {
+        id: 1,
+        title: "Shell Shockers",
+        desc: "FPS multijugador donde eres un huevo armado. Uno de los más populares de internet.",
+        emoji: "🥚",
+        bg: "💥",
+        cat: "action",
+        accent: "#ff006e",
+        stars: 5,
+        players: "10M+ JUGADORES",
+        badge: "SHOOTER",
+        hot: true,
+        url: "https://shellshock.io"
+      },
+      {
+        id: 2,
+        title: "Krunker.io",
+        desc: "FPS pixelado y ultrarrápido en el navegador. Competitivo con rankings globales.",
+        emoji: "🔫",
+        bg: "🎯",
+        cat: "action",
+        accent: "#ff006e",
+        stars: 5,
+        players: "50M+ JUGADORES",
+        badge: "FPS",
+        hot: true,
+        url: "https://krunker.io"
+      },
+      {
+        id: 3,
+        title: "1v1.LOL",
+        desc: "Construcción y disparos tipo Fortnite directo en el navegador. Habilidad pura.",
+        emoji: "🏗️",
+        bg: "⚡",
+        cat: "action",
+        accent: "#ff006e",
+        stars: 5,
+        players: "30M+ JUGADORES",
+        badge: "BATTLE",
+        hot: true,
+        url: "https://1v1.lol"
+      },
+      {
+        id: 4,
+        title: "Bullet Force",
+        desc: "FPS 3D de alta calidad en el navegador con múltiples modos de juego.",
+        emoji: "🪖",
+        bg: "🔥",
+        cat: "action",
+        accent: "#ff4500",
+        stars: 4,
+        players: "5M+ JUGADORES",
+        badge: "FPS 3D",
+        hot: false,
+        url: "https://www.crazygames.com/game/bullet-force-multiplayer"
+      },
+      {
+        id: 5,
+        title: "Forward Assault",
+        desc: "Shooter táctico al estilo CS:GO en el navegador. Mapas y armas reales.",
+        emoji: "💣",
+        bg: "🎯",
+        cat: "action",
+        accent: "#ff006e",
+        stars: 4,
+        players: "3M+ JUGADORES",
+        badge: "TÁCTICO",
+        hot: false,
+        url: "https://www.crazygames.com/game/forward-assault-remix"
+      },
+      {
+        id: 6,
+        title: "Smash Karts",
+        desc: "Carreras de karts con armas y power-ups en arenas de batalla multijugador.",
+        emoji: "🏎️",
+        bg: "💫",
+        cat: "action",
+        accent: "#ff9900",
+        stars: 5,
+        players: "8M+ JUGADORES",
+        badge: "RACING",
+        hot: true,
+        url: "https://smashkarts.io"
+      },
+      {
+        id: 7,
+        title: "Stickman Hook",
+        desc: "Vuela como Spiderman con un gancho. Física adictiva y niveles desafiantes.",
+        emoji: "🕷️",
+        bg: "⚡",
+        cat: "action",
+        accent: "#bf00ff",
+        stars: 4,
+        players: "20M+ JUGADORES",
+        badge: "PLATAFORMA",
+        hot: false,
+        url: "https://www.crazygames.com/game/stickman-hook"
+      },
+      {
+        id: 8,
+        title: "Moto X3M",
+        desc: "Carreras de motos con obstáculos locos. Física perfecta y adictiva.",
+        emoji: "🏍️",
+        bg: "🔥",
+        cat: "action",
+        accent: "#ff6600",
+        stars: 5,
+        players: "15M+ JUGADORES",
+        badge: "RACING",
+        hot: true,
+        url: "https://www.crazygames.com/game/moto-x3m"
+      },
+      // ─── MULTIJUGADOR ───
+      {
+        id: 9,
+        title: "Agar.io",
+        desc: "Come células más pequeñas para crecer. El clásico que inició los .io games.",
+        emoji: "🫧",
+        bg: "⭕",
+        cat: "multiplayer",
+        accent: "#39ff14",
+        stars: 5,
+        players: "100M+ JUGADORES",
+        badge: "IO GAME",
+        hot: true,
+        url: "https://agar.io"
+      },
+      {
+        id: 10,
+        title: "Slither.io",
+        desc: "Serpiente multijugador masiva. Crece comiendo orbes y elimina a otros.",
+        emoji: "🐍",
+        bg: "🌀",
+        cat: "multiplayer",
+        accent: "#39ff14",
+        stars: 5,
+        players: "80M+ JUGADORES",
+        badge: "IO GAME",
+        hot: true,
+        url: "https://slither.io"
+      },
+      {
+        id: 11,
+        title: "Diep.io",
+        desc: "Tanque multijugador con sistema de upgrades. Destruye polígonos y enemigos.",
+        emoji: "🔵",
+        bg: "💠",
+        cat: "multiplayer",
+        accent: "#00f5ff",
+        stars: 4,
+        players: "20M+ JUGADORES",
+        badge: "IO GAME",
+        hot: false,
+        url: "https://diep.io"
+      },
+      {
+        id: 12,
+        title: "Skribbl.io",
+        desc: "Adivina qué está dibujando tu amigo. Perfecto para jugar en grupo.",
+        emoji: "✏️",
+        bg: "🎨",
+        cat: "multiplayer",
+        accent: "#ff9900",
+        stars: 5,
+        players: "40M+ JUGADORES",
+        badge: "PARTY",
+        hot: true,
+        url: "https://skribbl.io"
+      },
+      {
+        id: 13,
+        title: "Gartic Phone",
+        desc: "Teléfono descompuesto con dibujos. El más divertido para jugar con amigos.",
+        emoji: "📞",
+        bg: "😂",
+        cat: "multiplayer",
+        accent: "#39ff14",
+        stars: 5,
+        players: "25M+ JUGADORES",
+        badge: "PARTY",
+        hot: true,
+        url: "https://garticphone.com"
+      },
+      {
+        id: 14,
+        title: "Wormate.io",
+        desc: "Serpiente colorida con obstáculos y power-ups. Más caótico que Slither.",
+        emoji: "🪱",
+        bg: "🌈",
+        cat: "multiplayer",
+        accent: "#ff9900",
+        stars: 4,
+        players: "10M+ JUGADORES",
+        badge: "IO GAME",
+        hot: false,
+        url: "https://wormate.io"
+      },
+      {
+        id: 15,
+        title: "Territorial.io",
+        desc: "Conquista territorio en tiempo real contra jugadores del mundo.",
+        emoji: "🗺️",
+        bg: "🌍",
+        cat: "multiplayer",
+        accent: "#00f5ff",
+        stars: 4,
+        players: "5M+ JUGADORES",
+        badge: "STRATEGY",
+        hot: false,
+        url: "https://territorial.io"
+      },
+      // ─── CLÁSICOS ───
+      {
+        id: 16,
+        title: "Google Snake",
+        desc: "El Snake original de Google con modos de juego y mapas especiales.",
+        emoji: "🐍",
+        bg: "📱",
+        cat: "classic",
+        accent: "#ffff00",
+        stars: 5,
+        players: "CLÁSICO ETERNO",
+        badge: "CLASSIC",
+        hot: false,
+        url: "https://www.google.com/fbx?fbx=snake_arcade"
+      },
+      {
+        id: 17,
+        title: "Tetris",
+        desc: "El puzzle más famoso de la historia. Bloques cayendo, mente pensando.",
+        emoji: "🟦",
+        bg: "📦",
+        cat: "classic",
+        accent: "#ffff00",
+        stars: 5,
+        players: "1B+ JUGADORES",
+        badge: "CLASSIC",
+        hot: true,
+        url: "https://tetris.com/play-tetris"
+      },
+      {
+        id: 18,
+        title: "2048",
+        desc: "Combina números iguales para llegar al 2048. Simple pero increíblemente adictivo.",
+        emoji: "🔢",
+        bg: "🧩",
+        cat: "classic",
+        accent: "#ffff00",
+        stars: 5,
+        players: "500M+ JUGADORES",
+        badge: "PUZZLE",
+        hot: true,
+        url: "https://play2048.co"
+      },
+      {
+        id: 19,
+        title: "Pac-Man",
+        desc: "Come fantasmas con power-ups en el laberinto más icónico del videojuego.",
+        emoji: "👾",
+        bg: "🟡",
+        cat: "classic",
+        accent: "#ffff00",
+        stars: 5,
+        players: "LEYENDA ARCADE",
+        badge: "ARCADE",
+        hot: true,
+        url: "https://www.google.com/logos/2010/pacman10-i.html"
+      },
+      {
+        id: 20,
+        title: "Flappy Bird",
+        desc: "Pasa por los tubos sin tocar nada. Brutalmente difícil y extremadamente adictivo.",
+        emoji: "🐦",
+        bg: "🌤",
+        cat: "classic",
+        accent: "#39ff14",
+        stars: 4,
+        players: "50M+ DESCARGAS",
+        badge: "ENDLESS",
+        hot: false,
+        url: "https://www.crazygames.com/game/flappy-bird"
+      },
+      {
+        id: 21,
+        title: "Run 3",
+        desc: "Corre por túneles en el espacio evitando agujeros. Infinito y adictivo.",
+        emoji: "🚀",
+        bg: "⭐",
+        cat: "classic",
+        accent: "#bf00ff",
+        stars: 5,
+        players: "100M+ JUGADAS",
+        badge: "ENDLESS",
+        hot: true,
+        url: "https://www.coolmathgames.com/0-run-3"
+      },
+      {
+        id: 22,
+        title: "Cookie Clicker",
+        desc: "Haz clic en la cookie. Gana cookies. Compra mejoras. Repite infinitamente.",
+        emoji: "🍪",
+        bg: "✨",
+        cat: "classic",
+        accent: "#ff9900",
+        stars: 4,
+        players: "50M+ ADICTOS",
+        badge: "IDLE",
+        hot: false,
+        url: "https://orteil.dashnet.org/cookieclicker/"
+      },
+      {
+        id: 23,
+        title: "Among Us Web",
+        desc: "Encuentra al impostor (o sé el impostor). Traición y paranoia multijugador.",
+        emoji: "🔴",
+        bg: "🚀",
+        cat: "multiplayer",
+        accent: "#ff006e",
+        stars: 5,
+        players: "500M+ JUGADORES",
+        badge: "SOCIAL",
+        hot: true,
+        url: "https://www.crazygames.com/game/among-us-online-edition"
+      },
+      {
+        id: 24,
+        title: "Minecraft Classic",
+        desc: "La versión original de Minecraft en el navegador. Construye sin límites.",
+        emoji: "⛏️",
+        bg: "🌍",
+        cat: "classic",
+        accent: "#39ff14",
+        stars: 5,
+        players: "LEYENDA",
+        badge: "SANDBOX",
+        hot: true,
+        url: "https://classic.minecraft.net"
+      }
+    ];
+
+    let activeCategory = "all";
+    let searchTerm = "";
+
+    function renderGames() {
+      const grid = document.getElementById("gamesGrid");
+      const noRes = document.getElementById("noResults");
+      const countEl = document.getElementById("gameCount");
+
+      const filtered = games.filter(g => {
+        const matchCat = activeCategory === "all" || g.cat === activeCategory;
+        const matchSearch = g.title.toLowerCase().includes(searchTerm) || g.desc.toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noRes.style.display = 'block';
+        return;
+      }
+
+      noRes.style.display = 'none';
+      grid.innerHTML = filtered.map((g, i) => `
+        <div class="game-card" style="--card-accent:${g.accent}; animation-delay:${i * 0.05}s" onclick="openGame(${g.id})">
+          <div class="card-thumb" style="background:linear-gradient(135deg,#0a0a18,#111128)">
+            <div class="card-thumb-bg">${g.bg}</div>
+            <div class="card-thumb-icon">${g.emoji}</div>
+            <div class="card-badge">${g.badge}</div>
+            ${g.hot ? '<div class="card-hot">🔥</div>' : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-title">${g.title}</div>
+            <div class="card-desc">${g.desc}</div>
+            <div class="card-footer">
+              <div>
+                <div class="card-stars">${'★'.repeat(g.stars)}${'☆'.repeat(5-g.stars)}</div>
+                <div class="card-players">${g.players}</div>
+              </div>
+              <a class="play-btn" onclick="event.stopPropagation(); openGame(${g.id})">▶ JUGAR</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openGame(id) {
+      const g = games.find(x => x.id === id);
+      if (!g) return;
+
+      const overlay = document.getElementById("modalOverlay");
+      const modal = document.getElementById("modal");
+      const title = document.getElementById("modalTitle");
+      const content = document.getElementById("modalContent");
+
+      modal.style.setProperty('--modal-accent', g.accent);
+      title.textContent = `${g.emoji} ${g.title.toUpperCase()}`;
+      content.innerHTML = `<div class="modal-loading"><div class="spinner"></div><p>CARGANDO ${g.title.toUpperCase()}...</p></div>`;
+
+      overlay.classList.add('open');
+
+      setTimeout(() => {
+        content.innerHTML = `<iframe class="modal-frame" src="${g.url}" allowfullscreen allow="gamepad *"></iframe>`;
+      }, 800);
+    }
+
+    document.getElementById("modalClose").addEventListener("click", () => {
+      document.getElementById("modalOverlay").classList.remove('open');
+      document.getElementById("modalContent").innerHTML = '';
+    });
+
+    document.getElementById("modalOverlay").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) {
+        document.getElementById("modalOverlay").classList.remove('open');
+        document.getElementById("modalContent").innerHTML = '';
+      }
+    });
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderGames();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value.toLowerCase().trim();
+      renderGames();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.getElementById("modalOverlay").classList.remove('open');
+        document.getElementById("modalContent").innerHTML = '';
+      }
+    });
+
+    renderGames();
+  </script>
+</body>
+</html>
